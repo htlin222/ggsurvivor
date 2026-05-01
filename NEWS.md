@@ -1,5 +1,14 @@
 # ggsurvfit (development version)
 
+* New `add_nejm_stats()` function adds a New England Journal of Medicine-styled
+  statistics annotation block in the upper-right of a survival figure
+  (number of deaths / number of patients per stratum, median survival with
+  95% CI per stratum, hazard ratio with 95% CI, and log-rank p-value).
+
+* New `theme_ggsurvfit_nejm()` theme produces NEJM-styled figures: classic
+  axes anchored at the origin (0, 0), no panel grid, and the NEJM colour
+  palette. Designed to combine with `add_nejm_stats()` and `add_risktable()`.
+
 * Fixed `add_quantile()` to use the midpoint of plateau segments when the curve plotted is flat at the requested quantile, consistent with results from `survival::quantile.survfit()` (#270)
 
 * `Surv_CNSR()` updated to accept values `>= 1` as censoring values (according

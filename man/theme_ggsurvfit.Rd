@@ -4,11 +4,14 @@
 \alias{theme_ggsurvfit}
 \alias{theme_ggsurvfit_default}
 \alias{theme_ggsurvfit_KMunicate}
+\alias{theme_ggsurvfit_nejm}
 \title{Survfit Plot Themes}
 \usage{
 theme_ggsurvfit_default()
 
 theme_ggsurvfit_KMunicate()
+
+theme_ggsurvfit_nejm()
 }
 \value{
 a ggplot2 theme
@@ -18,10 +21,22 @@ Returns ggplot list of calls defining a theme.
 \itemize{
 \item \code{theme_ggsurvfit_default()}: Builds on \code{theme_bw()} with increased text sizes.
 \item \code{theme_ggsurvfit_KMunicate()}: Theme to create KMunicate-styled figures. \doi{10.1136/bmjopen-2019-030215}
+\item \code{theme_ggsurvfit_nejm()}: Theme to create New England Journal of Medicine-styled figures.
+Builds on \code{theme_classic()}, applies the NEJM color palette, removes panel grids,
+and pins both axes so they begin exactly at the origin (0, 0). Pair with
+\code{\link[=add_nejm_stats]{add_nejm_stats()}} for the upper-right summary block and \code{\link[=add_risktable]{add_risktable()}}
+for the at-risk table.
 }
 }
 \examples{
 survfit2(Surv(time, status) ~ sex, data = df_lung) \%>\%
   ggsurvfit(theme = theme_ggsurvfit_default()) +
   scale_ggsurvfit()
+
+survfit2(Surv(time, status) ~ surg, data = df_colon) \%>\%
+  ggsurvfit() +
+  add_censor_mark(shape = 1, size = 2) +
+  add_risktable(risktable_stats = "n.risk") +
+  theme_ggsurvfit_nejm() +
+  add_nejm_stats()
 }
