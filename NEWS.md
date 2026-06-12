@@ -1,4 +1,4 @@
-# ggsurvfit (development version)
+# ggsurvfit 1.3.0
 
 * Fixed `add_quantile()` to use the midpoint of plateau segments when the curve plotted is flat at the requested quantile, consistent with results from `survival::quantile.survfit()` (#270)
 
